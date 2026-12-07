@@ -1,0 +1,65 @@
+[
+  {
+    "id": 1,
+    "nombre": "Elden Ring",
+    "plataforma": "PlayStation 5",
+    "genero": "Acción RPG",
+    "precio": 999,
+    "stock": 8,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co4jni.jpg"
+  },
+  {
+    "id": 2,
+    "nombre": "Minecraft",
+    "plataforma": "PC",
+    "genero": "Sandbox",
+    "precio": 599,
+    "stock": 15,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co49x5.jpg"
+  },
+  {
+    "id": 3,
+    "nombre": "The Legend of Zelda: Tears of the Kingdom",
+    "plataforma": "Nintendo Switch",
+    "genero": "Aventura",
+    "precio": 1199,
+    "stock": 6,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5vmg.jpg"
+  },
+  {
+    "id": 4,
+    "nombre": "God of War Ragnarök",
+    "plataforma": "PlayStation 5",
+    "genero": "Acción Aventura",
+    "precio": 1099,
+    "stock": 4,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co5s5v.jpg"
+  },
+  {
+    "id": 5,
+    "nombre": "Cyberpunk 2077",
+    "plataforma": "PC",
+    "genero": "RPG",
+    "precio": 799,
+    "stock": 10,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co2lbd.jpg"
+  },
+  {
+    "id": 6,
+    "nombre": "Super Mario Bros. Wonder",
+    "plataforma": "Nintendo Switch",
+    "genero": "Plataformas",
+    "precio": 999,
+    "stock": 7,
+    "imagen": "https://images.igdb.com/igdb/image/upload/t_cover_big/co6b3f.jpg"
+  },
+  {
+    "id": 7,
+    "nombre": "Cyberpunk2077",
+    "plataforma": "PC",
+    "genero": "Acción",
+    "precio": 300,
+    "stock": 10,
+    "imagen": "https://store.playstation.com/es-mx/product/UP4497-PPSA03974_00-0000000000000CP1"
+  }
+]

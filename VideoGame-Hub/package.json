@@ -1,0 +1,17 @@
+{
+  "name": "videogame-hub-api",
+  "version": "1.0.0",
+  "description": "API REST CRUD y panel web para administrar un catalogo de videojuegos",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "swagger-ui-express": "^5.0.1"
+  }
+}

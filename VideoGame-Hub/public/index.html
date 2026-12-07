@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VideoGame Hub - Panel de administración de catálogo de videojuegos">
+  <title>VideoGame Hub | Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/">
+        <span class="brand-mark">V</span>
+        <span>video<span class="brand-light">game</span><small>HUB / ADMIN</small></span>
+      </a>
+      <div class="nav-label">MENÚ PRINCIPAL</div>
+      <a class="nav-item active" href="#inicio"><span>▦</span> Resumen</a>
+      <a class="nav-item" href="#catalogo"><span>◈</span> Catálogo</a>
+      <a class="nav-item" href="/api-docs" target="_blank" rel="noopener"><span>⌘</span> Documentación API <span class="external">↗</span></a>
+      <div class="sidebar-bottom">
+        <div class="api-status"><span class="status-dot"></span><div><strong>API conectada</strong><small>Servicio operativo</small></div></div>
+        <div class="sidebar-note">VIDEO GAME HUB <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="inicio">
+      <header class="topbar">
+        <div><div class="eyebrow">PANEL DE CONTROL / INVENTARIO</div><h1>Tu biblioteca de juegos<span class="accent">.</span></h1></div>
+        <div class="top-actions"><span class="live-pill"><i></i> SISTEMA EN LÍNEA</span><button class="primary-btn" id="openCreate">＋ <span>Agregar juego</span></button></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="welcome-title">Bienvenido a tu centro de control</p><p class="muted">Administra tu catálogo y mantén todo bajo control.</p></div>
+        <div class="date-chip" id="todayDate">VIDEO GAME HUB</div>
+      </section>
+
+      <section class="stats-grid" aria-label="Estadísticas del catálogo">
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon purple">◈</span><span class="stat-caption">BIBLIOTECA</span></div><strong id="totalGames">—</strong><span class="stat-description">Videojuegos registrados</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon blue">▤</span><span class="stat-caption">INVENTARIO</span></div><strong id="totalStock">—</strong><span class="stat-description">Unidades disponibles</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon green">$</span><span class="stat-caption">VALOR DEL CATÁLOGO</span></div><strong id="totalValue">—</strong><span class="stat-description">Valor total de existencias</span></article>
+        <article class="stat-card"><div class="stat-top"><span class="stat-icon orange">⌁</span><span class="stat-caption">PLATAFORMAS</span></div><strong id="totalPlatforms">—</strong><span class="stat-description">Plataformas diferentes</span></article>
+      </section>
+
+      <section class="catalog-section" id="catalogo">
+        <div class="section-heading"><div><div class="eyebrow">TU COLECCIÓN</div><h2>Catálogo de videojuegos</h2><p class="muted">Consulta, busca y administra tus títulos.</p></div><span class="count-badge" id="resultCount">0 títulos</span></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Buscar videojuego..." aria-label="Buscar videojuego"></label>
+          <select id="platformFilter" aria-label="Filtrar por plataforma"><option value="">Todas las plataformas</option></select>
+          <button class="secondary-btn" id="refreshBtn">↻ Actualizar</button>
+        </div>
+        <div id="loadingState" class="state-message">Cargando catálogo...</div>
+        <div id="errorState" class="state-message error-state" hidden></div>
+        <div class="games-grid" id="gamesGrid"></div>
+        <div id="emptyState" class="empty-state" hidden><div class="empty-icon">⌕</div><h3>No encontramos videojuegos</h3><p>Prueba con otra búsqueda o registra un nuevo título.</p><button class="secondary-btn" id="emptyAdd">＋ Agregar videojuego</button></div>
+      </section>
+      <footer class="footer"><span>© 2026 VIDEOGAME HUB</span><span>DESARROLLADO CON NODE.JS + EXPRESS <b>●</b></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="gameModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><div class="eyebrow">GESTIÓN DE CATÁLOGO</div><h2 id="modalTitle">Agregar videojuego</h2></div><button class="icon-btn" id="closeModal" aria-label="Cerrar">✕</button></div>
+      <form id="gameForm">
+        <div class="form-grid">
+          <label class="field full">Nombre del videojuego<input name="nombre" required maxlength="100" placeholder="Ej. Hogwarts Legacy"></label>
+          <label class="field">Plataforma<select name="plataforma" required><option value="">Selecciona una</option><option>PC</option><option>PlayStation 5</option><option>PlayStation 4</option><option>Xbox Series X/S</option><option>Xbox One</option><option>Nintendo Switch</option></select></label>
+          <label class="field">Género<input name="genero" required maxlength="60" placeholder="Ej. Aventura"></label>
+          <label class="field">Precio (MXN)<input name="precio" type="number" required min="0" step="0.01" placeholder="899"></label>
+          <label class="field">Unidades en stock<input name="stock" type="number" required min="0" step="1" placeholder="10"></label>
+          <label class="field full">URL de portada <span class="optional">(opcional)</span><input name="imagen" type="url" placeholder="https://..."></label>
+        </div>
+        <p class="form-hint">Todos los campos son obligatorios excepto la URL de portada.</p>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelModal">Cancelar</button><button type="submit" class="primary-btn" id="saveBtn">Guardar videojuego</button></div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
